@@ -1,0 +1,59 @@
+<section class="cta-section" #ctaSection>
+  <!-- Glass shards background -->
+  <div class="glass-shards-container" #glassShards>
+    <div class="glass-shard" *ngFor="let i of [1,2,3,4,5,6,7,8]"></div>
+  </div>
+
+  <!-- CTA Content -->
+  <div class="cta-content">
+    <div class="cta-header">
+      <h2 class="cta-title">Let's Build With Precision</h2>
+      <p class="cta-subtitle">
+        Ready to elevate your aerospace and precision engineering projects? 
+        Partner with CrystalClear for unmatched glass solutions that meet the highest industry standards.
+      </p>
+    </div>
+
+    <div class="cta-features">
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <span class="feature-text">Rapid Prototyping</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎯</div>
+        <span class="feature-text">Precision Engineering</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔬</div>
+        <span class="feature-text">Quality Assurance</span>
+      </div>
+    </div>
+
+    <div class="cta-actions">
+      <button class="cta-button primary" #ctaButton (click)="onCtaClick()">
+        <span class="button-text">Start Your Project</span>
+        <span class="button-icon">→</span>
+      </button>
+      
+      <button class="cta-button secondary">
+        <span class="button-text">Request Quote</span>
+        <span class="button-icon">📋</span>
+      </button>
+    </div>
+
+    <div class="cta-stats">
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">99.9%</div>
+        <div class="stat-label">Quality Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Support</div>
+      </div>
+    </div>
+  </div>
+</section>

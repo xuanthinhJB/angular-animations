@@ -1,0 +1,53 @@
+<section class="features-section" #featuresSection>
+  <div class="features-container">
+    <!-- Section Title -->
+    <div class="section-title" #sectionTitle>
+      <h2 class="title-text">Where We Excel</h2>
+      <div class="title-line"></div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="features-grid" #featuresGrid>
+      <div class="feature-card" *ngFor="let feature of features">
+        <div class="feature-header">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+        </div>
+        <p class="feature-description">{{ feature.description }}</p>
+        <div class="capabilities-list">
+          <ul>
+            <li *ngFor="let capability of feature.capabilities">
+              {{ capability }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technical Excellence Banner -->
+    <div class="excellence-banner">
+      <div class="banner-content">
+        <h3 class="banner-title">Technical Excellence</h3>
+        <p class="banner-text">
+          Every component we produce undergoes rigorous quality control,
+          ensuring the highest standards of precision and reliability for
+          aerospace applications.
+        </p>
+        <div class="banner-stats">
+          <div class="stat">
+            <span class="stat-number">99.9%</span>
+            <span class="stat-label">Quality Rate</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">0.001mm</span>
+            <span class="stat-label">Tolerance</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

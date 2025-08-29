@@ -1,0 +1,108 @@
+<section class="testimonials-section" #testimonialsSection>
+  <div class="testimonials-container">
+    <!-- Section Title -->
+    <div class="section-title" #sectionTitle>
+      <h2 class="title-text">Trusted by Industry Leaders</h2>
+      <div class="title-line"></div>
+    </div>
+
+    <!-- Partners Grid -->
+    <div class="partners-section">
+      <h3 class="partners-title">Our Global Partners</h3>
+      <div class="partners-scroll-container" #partnersGrid>
+        <div
+          class="partners-track"
+          [class.paused]="isHovered"
+          (mouseenter)="onPartnersHover()"
+          (mouseleave)="onPartnersLeave()"
+        >
+          <div class="partner-card" *ngFor="let partner of partners">
+            <div class="partner-logo">{{ partner.logo }}</div>
+            <div class="partner-info">
+              <h4 class="partner-name">{{ partner.name }}</h4>
+              <p class="partner-category">{{ partner.category }}</p>
+              <div class="partner-stats">
+                <span class="stat">{{ partner.years }} Years</span>
+                <span class="stat">{{ partner.projects }} Projects</span>
+              </div>
+            </div>
+          </div>
+          <!-- Duplicate partners for seamless loop -->
+          <div class="partner-card" *ngFor="let partner of partners">
+            <div class="partner-logo">{{ partner.logo }}</div>
+            <div class="partner-info">
+              <h4 class="partner-name">{{ partner.name }}</h4>
+              <p class="partner-category">{{ partner.category }}</p>
+              <div class="partner-stats">
+                <span class="stat">{{ partner.years }} Years</span>
+                <span class="stat">{{ partner.projects }} Projects</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="testimonials-section">
+      <h3 class="testimonials-title">Client Testimonials</h3>
+      <div class="testimonials-grid" #testimonialsGrid>
+        <div class="testimonial-card" *ngFor="let testimonial of testimonials">
+          <div class="testimonial-header">
+            <div class="testimonial-rating">
+              <div class="star-rating">
+                <span class="star" *ngFor="let star of [1, 2, 3, 4, 5]">★</span>
+              </div>
+            </div>
+            <div class="testimonial-author">
+              <h4 class="author-name">{{ testimonial.name }}</h4>
+              <p class="author-position">{{ testimonial.position }}</p>
+              <p class="author-company">{{ testimonial.company }}</p>
+            </div>
+          </div>
+
+          <div class="testimonial-content">
+            <blockquote class="testimonial-text">
+              "{{ testimonial.text }}"
+            </blockquote>
+          </div>
+
+          <div class="testimonial-metrics">
+            <div
+              class="metric-item"
+              *ngFor="let metric of testimonial.metrics | keyvalue"
+            >
+              <div class="metric-label">{{ metric.key | titlecase }}</div>
+              <div class="metric-bar">
+                <div class="metric-fill" [style.width.%]="metric.value"></div>
+              </div>
+              <div class="metric-counter" [attr.data-target]="metric.value">
+                0%
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Indicators -->
+    <div class="trust-indicators">
+      <div class="indicator-item">
+        <div class="indicator-number">500+</div>
+        <div class="indicator-label">Successful Projects</div>
+      </div>
+      <div class="indicator-item">
+        <div class="indicator-number">99.9%</div>
+        <div class="indicator-label">Client Satisfaction</div>
+      </div>
+      <div class="indicator-item">
+        <div class="indicator-number">25+</div>
+        <div class="indicator-label">Years Experience</div>
+      </div>
+      <div class="indicator-item">
+        <div class="indicator-number">50+</div>
+        <div class="indicator-label">Global Partners</div>
+      </div>
+    </div>
+  </div>
+</section>

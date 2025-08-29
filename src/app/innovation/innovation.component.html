@@ -1,0 +1,200 @@
+<section class="innovation-section" #innovationSection>
+  <!-- Moving Light Beams Background -->
+  <div class="light-beams-container">
+    <div class="light-beam" *ngFor="let i of [1, 2, 3, 4, 5]"></div>
+  </div>
+
+  <!-- Grid Lines Background -->
+  <div class="grid-lines-container">
+    <div
+      class="grid-line"
+      *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+    ></div>
+  </div>
+
+  <div class="innovation-container">
+    <!-- Section Title -->
+    <div class="section-title" #sectionTitle>
+      <h2 class="title-text">Innovation & R&D</h2>
+      <div class="title-line"></div>
+    </div>
+
+    <!-- Keywords Flash -->
+    <div class="keywords-container">
+      <div class="keyword" *ngFor="let keyword of keywords">
+        <span class="keyword-text">{{ keyword.text }}</span>
+        <div class="keyword-flash"></div>
+      </div>
+    </div>
+
+    <!-- Innovation Grid -->
+    <div class="innovation-grid" #innovationGrid>
+      <div class="research-card" *ngFor="let area of researchAreas">
+        <div class="card-header">
+          <div class="research-icon">{{ area.icon }}</div>
+          <h3 class="research-title">{{ area.title }}</h3>
+        </div>
+
+        <p class="research-description">{{ area.description }}</p>
+
+        <div class="metrics-grid">
+          <div
+            class="metric-item"
+            *ngFor="let metric of area.metrics | keyvalue"
+          >
+            <span class="metric-value">{{ metric.value }}</span>
+            <span class="metric-label">{{ metric.key }}</span>
+          </div>
+        </div>
+
+        <div class="achievements-list">
+          <div
+            class="achievement-item"
+            *ngFor="let achievement of area.achievements"
+          >
+            <span class="achievement-dot">●</span>
+            <span class="achievement-text">{{ achievement }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Visuals -->
+    <div class="data-visuals" #dataVisuals>
+      <h3 class="visuals-title">Research Performance</h3>
+
+      <div class="charts-container">
+        <div class="chart-item">
+          <h4 class="chart-title">Innovation Growth</h4>
+          <div class="chart">
+            <svg viewBox="0 0 300 150" class="chart-svg">
+              <path
+                class="chart-line"
+                d="M0,120 L50,100 L100,80 L150,60 L200,40 L250,20 L300,10"
+                stroke="#00c6ff"
+                stroke-width="3"
+                fill="none"
+                stroke-dasharray="300"
+                stroke-dashoffset="300"
+              />
+              <circle
+                class="data-point"
+                cx="50"
+                cy="100"
+                r="4"
+                fill="#00c6ff"
+              />
+              <circle
+                class="data-point"
+                cx="100"
+                cy="80"
+                r="4"
+                fill="#00c6ff"
+              />
+              <circle
+                class="data-point"
+                cx="150"
+                cy="60"
+                r="4"
+                fill="#00c6ff"
+              />
+              <circle
+                class="data-point"
+                cx="200"
+                cy="40"
+                r="4"
+                fill="#00c6ff"
+              />
+              <circle
+                class="data-point"
+                cx="250"
+                cy="20"
+                r="4"
+                fill="#00c6ff"
+              />
+              <circle
+                class="data-point"
+                cx="300"
+                cy="10"
+                r="4"
+                fill="#00c6ff"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="chart-item">
+          <h4 class="chart-title">Precision Metrics</h4>
+          <div class="chart">
+            <svg viewBox="0 0 300 150" class="chart-svg">
+              <path
+                class="chart-line"
+                d="M0,140 L60,120 L120,100 L180,80 L240,60 L300,40"
+                stroke="#0072ff"
+                stroke-width="3"
+                fill="none"
+                stroke-dasharray="300"
+                stroke-dashoffset="300"
+              />
+              <circle
+                class="data-point"
+                cx="60"
+                cy="120"
+                r="4"
+                fill="#0072ff"
+              />
+              <circle
+                class="data-point"
+                cx="120"
+                cy="100"
+                r="4"
+                fill="#0072ff"
+              />
+              <circle
+                class="data-point"
+                cx="180"
+                cy="80"
+                r="4"
+                fill="#0072ff"
+              />
+              <circle
+                class="data-point"
+                cx="240"
+                cy="60"
+                r="4"
+                fill="#0072ff"
+              />
+              <circle
+                class="data-point"
+                cx="300"
+                cy="40"
+                r="4"
+                fill="#0072ff"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Innovation Stats -->
+    <div class="innovation-stats">
+      <div class="stat-item">
+        <span class="stat-number">500+</span>
+        <span class="stat-label">Research Papers</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">100+</span>
+        <span class="stat-label">Patents Filed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">PhD Researchers</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">$50M+</span>
+        <span class="stat-label">R&D Investment</span>
+      </div>
+    </div>
+  </div>
+</section>

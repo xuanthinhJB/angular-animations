@@ -1,0 +1,107 @@
+<section class="portfolio-section" #portfolioSection>
+  <div class="portfolio-container">
+    <!-- Section Title -->
+    <div class="section-title" #sectionTitle>
+      <h2 class="title-text">Product Portfolio</h2>
+      <div class="title-line"></div>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div class="portfolio-grid" #portfolioGrid>
+      <div
+        class="product-card"
+        *ngFor="let product of products"
+        (click)="openProductDetail(product)"
+      >
+        <div class="product-image-container">
+          <img
+            [src]="product.image"
+            [alt]="product.title"
+            class="product-image"
+          />
+          <div class="product-overlay">
+            <div class="view-details">
+              <span>View Details</span>
+              <div class="magnifier-icon">🔍</div>
+            </div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="category-badge">{{ product.category }}</div>
+          <h3 class="product-title">{{ product.title }}</h3>
+          <p class="product-description">{{ product.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Portfolio Stats -->
+    <div class="portfolio-stats">
+      <div class="stat-item">
+        <span class="stat-number">500+</span>
+        <span class="stat-label">Projects Completed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">Global Partners</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">99.9%</span>
+        <span class="stat-label">Client Satisfaction</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Overlay -->
+  <div
+    class="overlay"
+    #overlay
+    *ngIf="isOverlayOpen"
+    (click)="closeProductDetail()"
+  >
+    <div
+      class="overlay-content"
+      (click)="$event.stopPropagation()"
+      *ngIf="selectedProduct"
+    >
+      <button class="close-btn" (click)="closeProductDetail()">×</button>
+
+      <div class="product-detail-grid">
+        <div class="product-detail-image">
+          <img [src]="selectedProduct.image" [alt]="selectedProduct.title" />
+        </div>
+
+        <div class="product-detail-info">
+          <div class="detail-header">
+            <span class="detail-category">{{ selectedProduct.category }}</span>
+            <h2 class="detail-title">{{ selectedProduct.title }}</h2>
+          </div>
+
+          <p class="detail-description">{{ selectedProduct.description }}</p>
+
+          <div class="detail-specs">
+            <h4>Technical Specifications</h4>
+            <ul>
+              <li *ngFor="let spec of selectedProduct.specs">{{ spec }}</li>
+            </ul>
+          </div>
+
+          <div class="detail-applications">
+            <h4>Applications</h4>
+            <div class="application-tags">
+              <span
+                class="application-tag"
+                *ngFor="let app of selectedProduct.applications"
+                >{{ app }}</span
+              >
+            </div>
+          </div>
+
+          <div class="detail-actions">
+            <button class="inquiry-btn">Request Quote</button>
+            <button class="specs-btn">Download Specs</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
