@@ -1,0 +1,26 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <div class="navbar-logo">
+      <a href="#" class="logo">
+        <span class="logo-text">CrystalClear</span>
+      </a>
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="navbar-menu" [class.active]="isMenuOpen">
+      <a href="#products" class="nav-link">Products</a>
+      <a href="#solutions" class="nav-link">Solutions</a>
+      <a href="#industries" class="nav-link">Industries</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <button class="nav-link language-btn" (click)="changeLanguage()">
+        {{ currentLanguage }}
+      </button>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="navbar-toggle" (click)="toggleMenu()">
+      <span class="hamburger" [class.active]="isMenuOpen"></span>
+    </div>
+  </div>
+</nav>

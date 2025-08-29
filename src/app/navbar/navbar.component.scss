@@ -1,0 +1,385 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 15, 28, 0.95) 0%,
+    rgba(0, 0, 0, 0.98) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", Arial,
+    sans-serif;
+
+  &:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(10, 15, 28, 0.98) 0%,
+      rgba(0, 0, 0, 1) 100%
+    );
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    transform: translateY(0);
+  }
+
+  // Add subtle animation on scroll
+  &.scrolled {
+    background: linear-gradient(
+      135deg,
+      rgba(10, 15, 28, 0.98) 0%,
+      rgba(0, 0, 0, 1) 100%
+    );
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  position: relative;
+}
+
+.navbar-logo {
+  .logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-family: "Poppins", "Inter", "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      &:hover {
+        transform: scale(1.05);
+        filter: brightness(1.1);
+
+        &::before {
+          left: 100%;
+        }
+      }
+    }
+  }
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+
+  .nav-link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+    letter-spacing: -0.025em;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    &:hover {
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 198, 255, 0.3);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    &:hover::after {
+      width: 80%;
+    }
+  }
+
+  .language-btn {
+    background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1rem;
+    font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+    letter-spacing: 0.025em;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
+      transition: left 0.6s ease;
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 198, 255, 0.4);
+      filter: brightness(1.1);
+
+      &::before {
+        left: 100%;
+      }
+    }
+
+    &:active {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+    }
+  }
+}
+
+.navbar-toggle {
+  display: none;
+  cursor: pointer;
+  padding: 0.75rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background: rgba(0, 198, 255, 0.1);
+
+  &:hover {
+    background: rgba(0, 198, 255, 0.2);
+    transform: scale(1.05);
+  }
+
+  .hamburger {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 3px;
+      background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 2px;
+    }
+
+    &::before {
+      top: -10px;
+    }
+
+    &::after {
+      bottom: -10px;
+    }
+
+    &.active {
+      background: transparent;
+
+      &::before {
+        transform: rotate(45deg);
+        top: 0;
+        background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+      }
+
+      &::after {
+        transform: rotate(-45deg);
+        bottom: 0;
+        background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 1rem;
+  }
+
+  .navbar-menu {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(10, 15, 28, 0.98) 0%,
+      rgba(0, 0, 0, 1) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    flex-direction: column;
+    padding: 2rem;
+    gap: 1.5rem;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+    &.active {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .nav-link {
+      width: 100%;
+      text-align: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+      border-radius: 0;
+      font-size: 1.2rem;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 198, 255, 0.1) 0%,
+          rgba(0, 114, 255, 0.1) 100%
+        );
+        border-radius: 12px;
+        margin: 0 1rem;
+        padding: 1.5rem 1rem;
+      }
+    }
+
+    .language-btn {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+    }
+  }
+
+  .navbar-toggle {
+    display: block;
+  }
+}
+
+// Animation for menu items
+.navbar-menu .nav-link {
+  animation: slideInDown 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+  transform: translateY(-30px);
+
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.1}s;
+    }
+  }
+}
+
+@keyframes slideInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Floating animation for logo
+.navbar-logo .logo-text {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+// Pulse animation for language button
+.language-btn {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(0, 198, 255, 0.5);
+  }
+  100% {
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+  }
+}
